@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Protocols</h1>
+
+<form method="POST" action="/add_protocol">
+    <input name="protocol" placeholder="Protocol">
+    <input name="kit_types" placeholder="Kit types (comma separated)">
+    <button>Add</button>
+</form>
+
+<ul>
+    {% for p in protocols %}
+        <li>
+            <a href="/protocol/{{ p }}">{{ p }}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

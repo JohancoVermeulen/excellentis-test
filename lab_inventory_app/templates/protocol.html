@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ protocol }}</h1>
+
+<p>Total: {{ stats.total }} | Expired: {{ stats.expired }} | Soon: {{ stats.soon }}</p>
+
+<form method="GET">
+    <input name="q" placeholder="Search">
+</form>
+
+<h3>Add Kit</h3>
+<form method="POST" action="/add_kit/{{ protocol }}">
+    <input name="kit_type" placeholder="Type">
+    <input name="expiry" type="date">
+    <input name="accession" placeholder="Accession">
+    <button>Add</button>
+</form>
+
+<table>
+    <tr>
+        <th>Type</th>
+        <th>Expiry</th>
+        <th>Accession</th>
+        <th>Action</th>
+    </tr>
+
+    {% for k in kits %}
+    <tr>
+        <td>{{ k.kit_type }}</td>
+        <td>{{ k.expiry }}</td>
+        <td>{{ k.accession }}</td>
+        <td>
+            <a href="/delete/{{ k.id }}/{{ protocol }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
